@@ -97,6 +97,56 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Liga Nacional */}
+        <section className="pb-section-mobile md:pb-section-desktop">
+          <div className="max-w-container-max mx-auto px-gutter">
+            <ScrollReveal>
+              <Link
+                href="/torneos#liga"
+                className="group relative block overflow-hidden rounded-[5px] bg-primary-container text-white p-8 md:p-14 ambient-shadow transition-all hover:scale-[1.01]"
+              >
+                <div className="absolute top-0 right-0 w-1/2 h-full bg-secondary opacity-5 pointer-events-none -rotate-12 translate-x-1/4" />
+                <div className="absolute -left-24 -bottom-24 w-80 h-80 bg-secondary rounded-full opacity-10 blur-3xl pointer-events-none" />
+                <div className="relative z-10 grid md:grid-cols-[1.4fr_1fr] gap-10 items-center">
+                  <div>
+                    <span className="font-label-bold text-label-bold text-secondary-fixed uppercase tracking-[0.2em] mb-4 block">
+                      {t("home.league.eyebrow")}
+                    </span>
+                    <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase mb-6">
+                      {t("home.league.title")}
+                    </h2>
+                    <p className="font-body-lg text-body-lg text-on-primary-container mb-8 max-w-xl">
+                      {t("home.league.text")}
+                    </p>
+                    <span className="btn-shine uppercase bg-secondary text-white font-label-bold text-label-bold px-8 py-4 rounded-[5px] inline-flex items-center gap-2 transition-colors group-hover:bg-white group-hover:text-primary">
+                      <span className="material-symbols-outlined">calendar_month</span>
+                      {t("home.league.cta")}
+                    </span>
+                  </div>
+                  <ul className="space-y-3">
+                    {[
+                      { name: "LNVP Masculino · 2ª División", team: t("home.league.teamMale") },
+                      { name: "LNVP Femenino · 2ª División", team: t("home.league.teamFemale") },
+                      { name: "Liga Catalana de Clubs", team: t("home.league.teamFemale") }
+                    ].map((c) => (
+                      <li
+                        key={c.name}
+                        className="flex items-center gap-4 rounded-[5px] bg-white/5 border border-white/15 px-5 py-4"
+                      >
+                        <span className="material-symbols-outlined fill text-secondary-fixed">sports_volleyball</span>
+                        <span>
+                          <span className="block font-label-bold font-bold text-[14px] uppercase leading-tight">{c.name}</span>
+                          <span className="block text-[12px] uppercase text-on-primary-container mt-1">{c.team}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Link>
+            </ScrollReveal>
+          </div>
+        </section>
+
         {/* Free trial CTA */}
         <section className="py-section-mobile md:py-section-desktop relative bg-surface-container-low overflow-hidden" id="solicitud">
           <div className="absolute inset-0 beach-grain pointer-events-none" />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/components/LanguageProvider";
+import { OpenTryoutsSection } from "@/components/OpenTryoutsSection";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
@@ -9,38 +10,63 @@ import { whatsappHref } from "@/lib/site";
 
 const TOURNAMENTS = [
   {
-    nameKey: "mixto",
-    img: "/images/new_scroll.jpg",
-    dateBadge: "bg-secondary text-primary",
+    id: "mixto-basico-dic",
+    nameKey: "mixtoBasico",
+    date: "2026-12-12",
+    img: "/images/mixtoBasicWEB.jpg",
+    dateBadge: "bg-primary text-white",
     featured: false,
-    disabled: true,
-    formUrl: "https://docs.google.com/forms/d/1k9niP5NBPUAOQ_sgoIiMXF9JquAD4gt1-IqxYSDHlRo/viewform?edit_requested=true"
+    disabled: false
   },
   {
-    nameKey: "mixtoBasico",
+    id: "masculino-dic",
+    nameKey: "masculino",
+    date: "2026-12-13",
+    img: "/images/MASCULINOfOTO.jpg",
+    dateBadge: "bg-secondary text-primary",
+    featured: false,
+    disabled: false
+  },
+  {
+    id: "navidad-4x4",
+    nameKey: "navidad4x4",
+    date: "2026-12-20",
     img: "/images/mixto_basic.jpg",
     dateBadge: "bg-primary text-white",
     featured: false,
-    disabled: true,
-    formUrl: "https://docs.google.com/forms/d/1k9niP5NBPUAOQ_sgoIiMXF9JquAD4gt1-IqxYSDHlRo/viewform?edit_requested=true"
+    christmas: true,
+    disabled: false
   },
   {
-    nameKey: "eliteFemenino",
-    img: "/images/torneo_femenino.jpg",
+    id: "mixto-basico-ene",
+    nameKey: "mixtoBasico",
+    date: "2027-01-16",
+    img: "/images/Otro.jpg",
     dateBadge: "bg-secondary text-primary",
     featured: false,
-    disabled: true,
-    formUrl: "https://forms.gle/RHLxhzyvtEDFPBwA8"
+    disabled: false
   },
   {
-    nameKey: "eliteMasculino",
-    img: "/images/masculino-5.jpg",
+    id: "femenino-basico-ene",
+    nameKey: "femeninoBasico",
+    date: "2027-01-17",
+    img: "/images/FemeninoBasic.jpg",
     dateBadge: "bg-primary text-white",
     featured: false,
-    disabled: true,
-    formUrl: "https://forms.gle/pS97R5K7GPb5YKu87"
+    disabled: false
   }
 ];
+
+function SantaHat({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 100" aria-hidden="true" className={className}>
+      <path d="M14 78 C 30 30, 70 8, 104 22 C 92 34, 88 52, 96 78 Z" fill="#D62828" />
+      <path d="M70 14 C 86 8, 100 12, 104 22 C 96 26, 92 32, 90 40 C 86 28, 80 20, 70 14 Z" fill="#A4161A" />
+      <rect x="6" y="72" width="98" height="20" rx="10" fill="#FFFFFF" />
+      <circle cx="106" cy="22" r="11" fill="#FFFFFF" />
+    </svg>
+  );
+}
 
 const COACHES = [
   { img: "/images/David_foto.jpg", name: "David Martín", roleKey: "davidRole", objectPosition: undefined as string | undefined },
@@ -58,7 +84,7 @@ export function TorneosContent() {
   return (
     <>
       <SiteNav transparentVariant="dark" />
-      <main className="pt-24">
+      <main className="pt-24 overflow-x-clip">
         {/* Hero */}
         <section className="max-w-container-max mx-auto px-gutter mb-section-mobile md:mb-section-desktop">
           <div className="relative overflow-hidden rounded-[5px] min-h-[420px] md:h-[500px] flex items-center">
@@ -101,17 +127,20 @@ export function TorneosContent() {
               <div className="w-20 h-1.5 bg-secondary mt-2" />
             </div>
           </ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {TOURNAMENTS.map((tour, i) => {
               const name = t(`torneos.names.${tour.nameKey}`);
               return (
                 <ScrollReveal
-                  key={tour.nameKey}
+                  key={tour.id}
                   delay={i * 0.1}
-                  className={`group bg-white rounded-[5px] p-6 ambient-shadow hover:scale-[1.02] hover:shadow-[0_30px_60px_-15px_rgba(43,43,73,0.18)] transition-all ${
+                  className={`group relative bg-white rounded-[5px] p-6 ambient-shadow hover:scale-[1.02] hover:shadow-[0_30px_60px_-15px_rgba(43,43,73,0.18)] transition-all ${
                     tour.featured ? "border-2 border-secondary/20" : ""
                   }`}
                 >
+                  {"christmas" in tour && tour.christmas ? (
+                    <SantaHat className="pointer-events-none absolute -top-6 -right-2 md:-top-7 md:-right-3 z-20 w-16 md:w-20 rotate-[18deg] drop-shadow-md" />
+                  ) : null}
                   <div className="relative aspect-square mb-6 overflow-hidden">
                     <img
                       className="w-full h-full object-cover"
@@ -119,9 +148,9 @@ export function TorneosContent() {
                       src={asset(tour.img)}
                     />
                     <span
-                      className={`absolute top-4 left-4 ${tour.dateBadge} text-[10px] font-label-bold font-bold px-3 py-1 rounded-[5px] uppercase`}
+                      className={`absolute top-4 left-4 ${tour.dateBadge} text-[13px] md:text-[14px] font-label-bold font-extrabold tracking-wide px-4 py-1.5 rounded-[5px] uppercase shadow-md`}
                     >
-                      {t("torneos.comingSoon")}
+                      {t(`torneos.dates.${tour.date}`)}
                     </span>
                   </div>
                   <span className="text-secondary font-label-bold text-[12px] uppercase mb-2 block">
@@ -141,7 +170,11 @@ export function TorneosContent() {
                     </span>
                   ) : (
                     <a
-                      href={tour.formUrl}
+                      href={whatsappHref(
+                        t("torneos.whatsappMessage")
+                          .replace("{name}", name)
+                          .replace("{date}", t(`torneos.dates.${tour.date}`))
+                      )}
                       target="_blank"
                       rel="noreferrer"
                       className={`block w-full text-center py-3 font-label-bold rounded-[5px] uppercase transition-colors ${
@@ -159,10 +192,32 @@ export function TorneosContent() {
           </div>
         </section>
 
+        {/* Temporada 2027 · Liga Nacional */}
+        <OpenTryoutsSection />
+
+        {/* Become a coach CTA */}
+        <section className="max-w-container-max mx-auto px-gutter pt-section-mobile md:pt-section-desktop pb-8 md:pb-12">
+          <ScrollReveal className="bg-surface-container rounded-[5px] p-10 md:p-20 flex flex-col items-center text-center">
+            <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase leading-none mb-6 max-w-3xl">
+              {t("torneos.coachCtaTitle")}
+            </h2>
+            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10">
+              {t("torneos.coachCtaText")}
+            </p>
+            <a
+              href={whatsappHref("Hola BVM, me gustaría ser entrenador en el club. Te cuento sobre mí y mi experiencia:")}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-shine uppercase btn-glow bg-primary text-white w-full sm:w-auto px-10 py-4 rounded-[5px] font-label-bold text-label-bold text-center inline-block hover:bg-primary-container transition-colors"
+            >
+              {t("torneos.coachCtaButton")}
+            </a>
+          </ScrollReveal>
+        </section>
         {/* Coaches */}
-        <section className="bg-primary-container py-section-mobile md:py-section-desktop overflow-hidden">
-          <div className="max-w-container-max mx-auto px-gutter">
-            <ScrollReveal className="mb-16">
+        <section className="max-w-container-max mx-auto px-gutter pb-section-mobile md:pb-section-desktop">
+          <div className="bg-primary-container rounded-[5px] px-6 py-12 sm:p-10 md:p-20 overflow-hidden">
+            <ScrollReveal className="mb-10 md:mb-16">
               <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white uppercase text-center">
                 {t("torneos.coachesTitle")}
               </h2>
@@ -204,25 +259,6 @@ export function TorneosContent() {
           </div>
         </section>
 
-        {/* Become a coach CTA */}
-        <section className="max-w-container-max mx-auto px-gutter py-section-mobile md:py-section-desktop">
-          <ScrollReveal className="bg-surface-container rounded-[5px] p-10 md:p-20 flex flex-col items-center text-center">
-            <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase leading-none mb-6 max-w-3xl">
-              {t("torneos.coachCtaTitle")}
-            </h2>
-            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10">
-              {t("torneos.coachCtaText")}
-            </p>
-            <a
-              href={whatsappHref("Hola BVM, me gustaría ser entrenador en el club. Te cuento sobre mí y mi experiencia:")}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-shine uppercase btn-glow bg-primary text-white w-full sm:w-auto px-10 py-4 rounded-[5px] font-label-bold text-label-bold text-center inline-block hover:bg-primary-container transition-colors"
-            >
-              {t("torneos.coachCtaButton")}
-            </a>
-          </ScrollReveal>
-        </section>
       </main>
       <SiteFooter />
     </>

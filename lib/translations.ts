@@ -52,6 +52,14 @@ export const translations = {
       ca: "Català"
     },
     home: {
+      league: {
+        eyebrow: "Temporada 2027",
+        title: "Competimos en la Liga Nacional",
+        text: "Nuestros equipos masculino y femenino representan al club en la Liga Nacional de Vóley Playa y en la Liga Catalana de Clubs. Consulta las jornadas, rivales y horarios de cada partido.",
+        cta: "Ver calendario de partidos",
+        teamMale: "Equipo masculino",
+        teamFemale: "Equipo femenino"
+      },
       eyebrow: "Premium Beach Life",
       mobileEyebrow: "Club de vóley playa · Maresme",
       titleLine1: "BEACH VOLLEY",
@@ -174,7 +182,17 @@ export const translations = {
       req1: "Experiencia compitiendo",
       req2: "Compromiso",
       cta: "Quiero apuntarme",
-      catTag: "(categorías masculina y femenina)"
+      catTag: "(categorías masculina y femenina)",
+      competingIn: "Estamos compitiendo en",
+      teamMale: "Equipo masculino",
+      teamFemale: "Equipo femenino",
+      home: "En casa",
+      away: "Fuera",
+      played: "Jugado",
+      rest: "Descanso",
+      noMatch: "Sin partido",
+      final: "Final",
+      finalTbc: "Hora y sede por confirmar"
     },
     torneos: {
       badge: "TEMPORADA 2026",
@@ -188,11 +206,19 @@ export const translations = {
       calendarCategory: "Calendario de competiciones",
       place: "Pista central CBVEM",
       cta: "Inscríbete",
+      whatsappMessage: "Hola BVM, quiero inscribirme al torneo {name} del {date}. ¿Me podéis dar más información?",
       names: {
-        mixto: "MIXTO",
         mixtoBasico: "MIXTO BÁSICO",
-        eliteFemenino: "ÉLITE FEMENINO",
-        eliteMasculino: "ÉLITE MASCULINO"
+        masculino: "MASCULINO",
+        navidad4x4: "4X4 NAVIDAD",
+        femeninoBasico: "FEMENINO BÁSICO"
+      },
+      dates: {
+        "2026-12-12": "Sáb 12 dic",
+        "2026-12-13": "Dom 13 dic",
+        "2026-12-20": "Dom 20 dic",
+        "2027-01-16": "Sáb 16 ene",
+        "2027-01-17": "Dom 17 ene"
       },
       winnersTitle: "Nuestros ganadores",
       winnersSubtitle:
@@ -305,6 +331,14 @@ export const translations = {
       ca: "Català"
     },
     home: {
+      league: {
+        eyebrow: "Season 2027",
+        title: "We compete in the National League",
+        text: "Our men's and women's teams represent the club in the National Beach Volleyball League and the Catalan Clubs League. Check every matchday, opponent and kick-off time.",
+        cta: "See match schedule",
+        teamMale: "Men's team",
+        teamFemale: "Women's team"
+      },
       eyebrow: "Premium Beach Life",
       mobileEyebrow: "Beach volley club · Maresme",
       titleLine1: "BEACH VOLLEY",
@@ -426,7 +460,17 @@ export const translations = {
       req1: "Competitive experience",
       req2: "Commitment",
       cta: "I want to sign up",
-      catTag: "(Men's and Women's Cat.)"
+      catTag: "(Men's and Women's Cat.)",
+      competingIn: "We're competing in",
+      teamMale: "Men's team",
+      teamFemale: "Women's team",
+      home: "Home",
+      away: "Away",
+      played: "Played",
+      rest: "Bye",
+      noMatch: "No match",
+      final: "Final",
+      finalTbc: "Time and venue TBC"
     },
     torneos: {
       badge: "SEASON 2026",
@@ -440,11 +484,19 @@ export const translations = {
       calendarCategory: "Competition Calendar",
       place: "CBVEM Central Court",
       cta: "Sign up",
+      whatsappMessage: "Hi BVM, I'd like to sign up for the {name} tournament on {date}. Could you send me more information?",
       names: {
-        mixto: "MIXED",
         mixtoBasico: "MIXED - BASIC",
-        eliteFemenino: "WOMEN'S ELITE",
-        eliteMasculino: "MEN'S ELITE"
+        masculino: "MEN'S",
+        navidad4x4: "CHRISTMAS 4X4",
+        femeninoBasico: "WOMEN'S - BASIC"
+      },
+      dates: {
+        "2026-12-12": "Sat Dec 12",
+        "2026-12-13": "Sun Dec 13",
+        "2026-12-20": "Sun Dec 20",
+        "2027-01-16": "Sat Jan 16",
+        "2027-01-17": "Sun Jan 17"
       },
       winnersTitle: "Our Winners",
       winnersSubtitle: "We celebrate the talent and effort of the champions from our past leagues and tournaments.",
@@ -551,6 +603,14 @@ export const translations = {
       ca: "Català"
     },
     home: {
+      league: {
+        eyebrow: "Temporada 2027",
+        title: "Competim a la Lliga Nacional",
+        text: "Els nostres equips masculí i femení representen el club a la Lliga Nacional de Vòlei Platja i a la Lliga Catalana de Clubs. Consulta les jornades, rivals i horaris de cada partit.",
+        cta: "Veure calendari de partits",
+        teamMale: "Equip masculí",
+        teamFemale: "Equip femení"
+      },
       eyebrow: "Premium Beach Life",
       mobileEyebrow: "Club de vòlei platja · Maresme",
       titleLine1: "BEACH VOLLEY",
@@ -673,7 +733,17 @@ export const translations = {
       req1: "Experiència competint",
       req2: "Compromís",
       cta: "Vull apuntar-me",
-      catTag: "(Cat. Masculina i Femenina)"
+      catTag: "(Cat. Masculina i Femenina)",
+      competingIn: "Estem competint a",
+      teamMale: "Equip masculí",
+      teamFemale: "Equip femení",
+      home: "A casa",
+      away: "Fora",
+      played: "Jugat",
+      rest: "Descans",
+      noMatch: "Sense partit",
+      final: "Final",
+      finalTbc: "Hora i seu per confirmar"
     },
     torneos: {
       badge: "TEMPORADA 2026",
@@ -687,11 +757,19 @@ export const translations = {
       calendarCategory: "Calendari Competicions",
       place: "Pista Central CBVEM",
       cta: "Inscriure's",
+      whatsappMessage: "Hola BVM, vull inscriure'm al torneig {name} del {date}. Em podeu donar més informació?",
       names: {
-        mixto: "MIXT",
         mixtoBasico: "MIXT BÀSIC",
-        eliteFemenino: "ÈLITE FEMENINA",
-        eliteMasculino: "ÈLITE MASCULINA"
+        masculino: "MASCULÍ",
+        navidad4x4: "4X4 NADAL",
+        femeninoBasico: "FEMENÍ BÀSIC"
+      },
+      dates: {
+        "2026-12-12": "Ds 12 des",
+        "2026-12-13": "Dg 13 des",
+        "2026-12-20": "Dg 20 des",
+        "2027-01-16": "Ds 16 gen",
+        "2027-01-17": "Dg 17 gen"
       },
       winnersTitle: "Els Nostres Guanyadors",
       winnersSubtitle:

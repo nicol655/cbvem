@@ -1,7 +1,6 @@
 "use client";
 
 import { EntrenamientosHero, EntrenamientosMobileMedia } from "@/components/EntrenamientosHero";
-import { OpenTryoutsSection } from "@/components/OpenTryoutsSection";
 import { TrainingSchedule } from "@/components/TrainingSchedule";
 import { useLanguage } from "@/components/LanguageProvider";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -70,8 +69,6 @@ export function EntrenamientosContent() {
       </main>
 
       <EntrenamientosMobileMedia />
-
-      <OpenTryoutsSection />
 
       {/* Levels */}
       <section className="pt-section-mobile md:pt-section-desktop pb-section-mobile md:pb-section-desktop px-gutter max-w-container-max mx-auto overflow-hidden">
