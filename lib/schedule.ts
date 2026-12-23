@@ -54,9 +54,9 @@ export const SCHEDULE: DaySchedule[] = [
   {
     dayKey: "monday",
     sessions: [
-      { time: "08:30", level: "competicion", category: "Femenino", spots: "2 plazas" },
+      { time: "08:30", level: "competicion", category: "Femenino", spots: "completo" },
       { time: "18:00", level: "iniciacion", levelLabel: "Iniciación +", category: "Femenino", spots: "completo" },
-      { time: "18:00", level: "sub17", spots: "2 plazas" },
+      { time: "18:00", level: "sub17", spots: "completo" },
       { time: "19:30", level: "intermedio", category: "Mixto", spots: "completo" },
       { time: "19:30", level: "intermedio", category: "Femenino", spots: "completo" }
     ]
@@ -64,41 +64,41 @@ export const SCHEDULE: DaySchedule[] = [
   {
     dayKey: "tuesday",
     sessions: [
-      { time: "08:30", level: "avanzado", category: "Masculino", spots: "4 plazas" },
-      { time: "18:00", level: "intermedio", category: "Masculino", spots: "completo" },
-      { time: "18:30", level: "avanzado", category: "Femenino", spots: "1 plaza" },
-      { time: "19:30", level: "avanzado", category: "Masculino", spots: "3 plazas" },
+      { time: "08:30", level: "avanzado", category: "Masculino", spots: "completo" },
+      { time: "18:00", level: "intermedio", category: "Masculino", spots: "2 plazas" },
+      { time: "18:30", level: "avanzado", category: "Femenino", spots: "2 plazas" },
+      { time: "19:30", level: "intermedio", levelLabel: "Intermedio +", category: "Masculino", spots: "1 plaza" },
       { time: "20:00", level: "intermedio", category: "Masculino", spots: "completo" },
-      { time: "21:00", level: "competicion", category: "Masculino", spots: "hay sitio" }
+      { time: "21:00", level: "competicion", category: "Masculino", spots: "completo" }
     ]
   },
   {
     dayKey: "wednesday",
     sessions: [
-      { time: "18:00", level: "intermedio", category: "Femenino", spots: "3-4 plazas" },
-      { time: "18:00", level: "iniciacion", category: "Femenino", spots: "completo" },
-      { time: "19:30", level: "competicion", category: "Femenino", spots: "3-4 plazas" }
+      { time: "18:00", level: "intermedio", category: "Femenino", spots: "2 plazas" },
+      { time: "18:00", level: "iniciacion", category: "Femenino", spots: "2 plazas" },
+      { time: "19:30", level: "iniciacion", levelLabel: "Iniciación -", category: "Femenino", spots: "3 plazas" }
     ]
   },
   {
     dayKey: "thursday",
     sessions: [
       { time: "16:30", level: "avanzado", category: "Femenino", spots: "completo" },
-      { time: "18:00", level: "iniciacion", category: "Masculino", spots: "3 plazas" },
+      { time: "18:00", level: "iniciacion", category: "Masculino", spots: "completo" },
       { time: "18:00", level: "iniciacion", category: "Mixto", spots: "completo" },
-      { time: "19:30", level: "intermedio", category: "Masculino", spots: "1-2 plazas" },
-      { time: "21:00", level: "competicion", category: "Masculino", spots: "hay sitio" }
+      { time: "19:30", level: "intermedio", category: "Masculino", spots: "2 plazas" },
+      { time: "21:00", level: "competicion", category: "Masculino", spots: "completo" }
     ]
   },
   {
     dayKey: "friday",
     sessions: [
-      { time: "08:30", level: "avanzado", category: "Masculino", spots: "hay sitio" },
-      { time: "09:30", level: "iniciacion", category: "Mixto", spots: "hay sitio" },
-      { time: "16:00", level: "competicion", category: "Masculino", spots: "hay sitio" },
-      { time: "18:00", level: "iniciacion", category: "Mixto", spots: "3 plazas" },
-      { time: "18:00", level: "intermedio", category: "Masculino", spots: "1-2 plazas" },
-      { time: "19:30", level: "competicion", category: "Femenino", spots: "3-4 plazas" }
+      { time: "08:30", level: "avanzado", category: "Masculino", spots: "completo" },
+      { time: "09:30", level: "iniciacion", category: "Mixto", spots: "completo" },
+      { time: "16:00", level: "competicion", category: "Masculino", spots: "completo" },
+      { time: "18:00", level: "iniciacion", category: "Mixto", spots: "completo" },
+      { time: "18:00", level: "intermedio", category: "Masculino", spots: "completo" },
+      { time: "19:30", level: "competicion", levelLabel: "Pro", category: "Femenino", spots: "5 plazas" }
     ]
   }
 ];

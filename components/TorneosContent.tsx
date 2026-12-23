@@ -8,11 +8,13 @@ import { SiteNav } from "@/components/SiteNav";
 import { asset } from "@/lib/asset";
 import { whatsappHref } from "@/lib/site";
 
-const TOURNAMENTS = [
+/** `hidden: true` keeps a tournament in the list but stops it showing on the page. */
+const TOURNAMENTS: { id: string; nameKey: string; date: string; img: string; dateBadge: string; featured: boolean; christmas?: boolean; hidden?: boolean; disabled: boolean }[] = [
   {
     id: "mixto-basico-dic",
     nameKey: "mixtoBasico",
     date: "2026-12-12",
+    hidden: true,
     img: "/images/mixtoBasicWEB.jpg",
     dateBadge: "bg-primary text-white",
     featured: false,
@@ -22,6 +24,7 @@ const TOURNAMENTS = [
     id: "masculino-dic",
     nameKey: "masculino",
     date: "2026-12-13",
+    hidden: true,
     img: "/images/MASCULINOfOTO.jpg",
     dateBadge: "bg-secondary text-primary",
     featured: false,
@@ -31,6 +34,7 @@ const TOURNAMENTS = [
     id: "navidad-4x4",
     nameKey: "navidad4x4",
     date: "2026-12-20",
+    hidden: true,
     img: "/images/mixto_basic.jpg",
     dateBadge: "bg-primary text-white",
     featured: false,
@@ -128,7 +132,7 @@ export function TorneosContent() {
             </div>
           </ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {TOURNAMENTS.map((tour, i) => {
+            {TOURNAMENTS.filter((tour) => !tour.hidden).map((tour, i) => {
               const name = t(`torneos.names.${tour.nameKey}`);
               return (
                 <ScrollReveal

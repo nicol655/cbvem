@@ -11,7 +11,6 @@ import {
   LEVEL_ORDER,
   SCHEDULE,
   isSpotsFull,
-  isSpotsOpen,
   type DayKey,
   type Level,
   type ScheduleSession
@@ -33,8 +32,15 @@ const DAY_SHORT_KEY: Record<DayKey, string> = {
   friday: "entrenamientos.daysShort.friday"
 };
 
+/** Free spots in one session: "2 plazas" → 2, "1 plaza" → 1, "3-4 plazas" → 3 (lower bound); "completo"/"hay sitio" → 0. */
+function freeSpotsCount(spots: string): number {
+  const match = spots.trim().match(/^(\d+)(?:-\d+)?\s+plazas?$/i);
+  return match ? Number(match[1]) : 0;
+}
+
+/** Total free spots per day (sum of every session's spots, not number of open sessions). */
 const AVAILABLE_COUNT_BY_DAY: Record<DayKey, number> = Object.fromEntries(
-  SCHEDULE.map((day) => [day.dayKey, day.sessions.filter((s) => isSpotsOpen(s.spots)).length])
+  SCHEDULE.map((day) => [day.dayKey, day.sessions.reduce((sum, s) => sum + freeSpotsCount(s.spots), 0)])
 ) as Record<DayKey, number>;
 
 const WEEKDAY_TO_DAY_KEY: Partial<Record<number, DayKey>> = {
